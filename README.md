@@ -1,36 +1,69 @@
-#** API Golang **
+#**API Bancária em Golang com Docker e PostgreSQL**
 
-# Objetivos:
+Autora: Cristina Martins Coelho
+Curso: Engenharia de Computação
+Instituição: UNIVESP – Universidade Virtual do Estado de São Paulo
+Polo: Capão Redondo e Vila Rubi/SP
+Ano: 2023
 
-Desenvolvimento de uma API bancária em linguagem Golang com banco de dados Postgres em container Docker.
+# Descrição
 
-# Pré requisitos:
+Esta API bancária foi desenvolvida como parte do Projeto Integrador II da UNIVESP, utilizando a linguagem Go (Golang) e banco de dados PostgreSQL, ambos executados em containers Docker. O objetivo é fornecer uma interface para operações bancárias básicas, como criação de contas, depósitos e saques.
 
-    Linguagem Golang: https://go.dev/doc/install
-    Postgresql: https://www.postgresql.org/download/
-    Docker:https://docs.docker.com/get-docker
-    Postman
+# Funcionalidades
 
-# Setup
+Cadastro de contas bancárias:
+Permite a criação de novas contas com dados básicos.
+Operações financeiras:
+Realiza depósitos e saques nas contas cadastradas.
+Consulta de saldo:
+Permite verificar o saldo atual de uma conta.
 
-    Clonar o repositório git clone:https://github.com/Crisscoelho/API.git
+# Tecnologias Utilizadas
 
-    Instalar a imagem do docker com o seguinte comando: docker run --name postgres -p 5432:5432 -e POSTGRES_PASSWORD=postgres -d postgres
-    Rodas as migrates com o seguinte comando: migrate -path db/migration -database "postgresql://postgres:postgres@localhost:5432/postgres?sslmode=disable" -verbose up
-    Executar o comando: docker start postgres
-    Executar o comando: go run main.go
+* Golang (Go): Linguagem de programação principal para o desenvolvimento da API.
+* PostgreSQL: Banco de dados relacional utilizado para armazenar as informações das contas.
+* Docker: Plataforma para criação e gerenciamento de containers, facilitando a execução do PostgreSQL em ambiente isolado.
+* Postman: Ferramenta para testes e consumo da API.
 
-# Banco de dados postgres
+# Como Executar
 
-Banco de dados postgre(https://dbdiagram.io/d/6541641c7d8bbd64653a4ba2
+git clone https://github.com/crisscoelho/API.git
+
+# Construir e iniciar os containers
+
+docker-compose up --build
+
+# Acessar a API
+
+Após a inicialização, a API estará disponível em http://localhost:8080
+
+# Estrutura de Diretórios
+
+API/
+├── controllers/           # Lógica de controle das rotas
+├── database/              # Configurações de banco de dados
+├── db/migration/          # Scripts de migração do banco
+├── models/                # Estruturas de dados
+├── routes/                # Definição das rotas da API
+├── main.go                # Arquivo principal para inicialização
+├── docker-compose.yml     # Configuração do Docker Compose
+├── go.mod                 # Módulos do Go
+├── go.sum                 # Checksum dos módulos do Go
+├── Bank.txt               # Informações adicionais sobre o banco
+└── imagens.png            # Imagens relacionadas ao projeto
 
 
-#Busca todos os bancos
-<img src=/assets/imagens.png/Get banks.png">
+# Pré-Requisitos
 
-#Busca todas as contas
-<img src=/assets/imagens.png/Get accounts.png">
+Golang: https://go.dev/doc/install
+Linguagem Golang: https://go.dev/doc/install
+Postgresql: https://www.postgresql.org/download/
+Docker:https://docs.docker.com/get-docker
+Postman
 
-#Busca todas os clientes
-<img src=/assets/imagens.png/Get customers.png">
+# Licença
 
+Este projeto está licenciado sob a Licença MIT – veja o arquivo LICENSE
+
+   
